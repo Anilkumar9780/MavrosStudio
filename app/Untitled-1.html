@@ -1,0 +1,78 @@
+"use client"
+
+import Image from "next/image"
+import { Button } from "@/components/ui/button"
+import { TornSection } from "./torn-section"
+import { cn } from "@/lib/utils"
+
+export function Hero() {
+  return (
+    <div className="bg-zinc-100 text-black">
+      {/* Top glossy/torn strip */}
+      <TornSection variant="top-strip" className="border-x border-black">
+        <div className="flex items-center justify-between">
+          <div className="h-3 w-24 rounded-full bg-zinc-700/60" aria-hidden />
+          <div className="h-3 w-10 rounded-full bg-zinc-700/60" aria-hidden />
+        </div>
+      </TornSection>
+
+      {/* Main two-column hero */}
+      <section className="border-x border-black">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-end gap-8 px-4 py-10 md:grid-cols-2 md:py-14">
+          <div className="flex flex-col gap-6">
+            <h1
+              className={cn("text-pretty font-sans font-bold leading-tight tracking-[-0.02em]", "text-4xl sm:text-5xl")}
+            >
+              <span className="block">WE DESIGN</span>
+              <span className="block">WITH IMPACT</span>
+            </h1>
+
+            <div className="flex items-center gap-3">
+              <Button className="bg-black text-white hover:bg-zinc-800">Get Started</Button>
+              <Button variant="outline" className="border-black text-black hover:bg-zinc-200 bg-transparent">
+                See Work
+              </Button>
+            </div>
+          </div>
+
+          <div className="relative">
+            <div className="relative mx-auto aspect-[4/5] w-full max-w-md md:max-w-none">
+              <Image
+                src="/images/hero-skull.png"
+                alt="Grayscale skull illustration"
+                fill
+                className="object-contain md:object-cover"
+                style={{ objectPosition: "right top" }}
+                priority
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Big black section with torn edges */}
+      <TornSection variant="dark" className="border-x border-black">
+        <div className="flex flex-col gap-8">
+          <h2 className="text-[12vw] leading-[0.9] font-extrabold tracking-tight text-white md:text-[7rem]">
+            MAVROS STUDIO
+          </h2>
+
+          <div className="grid gap-8 md:grid-cols-12">
+            <div className="md:col-span-4">
+              <p className="mb-3 text-white/90 font-semibold">Who We Are?</p>
+              <p className="text-xs leading-6 text-white/80">
+                We’re a design-first digital studio that believes in raw, unfiltered execution. From scratch to screen.
+              </p>
+            </div>
+            <div className="md:col-span-8">
+              <p className="noise-text text-pretty font-sans font-extrabold tracking-[-0.02em] [text-shadow:0_0_0.01px_#fff] text-5xl sm:text-6xl md:text-7xl">
+                <span className="block">We build fast,</span>
+                <span className="block">smart, and bold.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </TornSection>
+    </div>
+  )
+}
